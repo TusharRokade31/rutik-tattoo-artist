@@ -1,10 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  ARTISTRY_PILLARS,
-  extractInstagramEmbedUrl,
-  GOOGLE_REVIEWS,
-} from './data/studioData.js';
+import { ARTISTRY_PILLARS, GOOGLE_REVIEWS } from './data/studioData.js';
 import { StudioMediaStore } from './storage/mediaStore.js';
 import { SceneManager } from './three/SceneManager.js';
 import { mountAdminPortal } from './admin/adminView.js';
@@ -94,20 +90,26 @@ function renderPortfolio() {
 }
 
 function renderReelsCarousel() {
+  const sectionEl = document.getElementById('reels');
   const track = document.getElementById('reels-track');
   const dotsEl = document.getElementById('reels-dots');
   const carousel = document.getElementById('reels-carousel');
   const counterEl = document.getElementById('carousel-counter');
-  const reels = mediaStore.reels;
+
+  // Render strictly pure uploaded video reels (no Instagram embed chrome or profile buttons)
+  const reels = mediaStore.reels.filter((r) => Boolean(r.videoUrl && r.videoUrl.trim()));
+
+  if (!reels.length) {
+    sectionEl.hidden = true;
+    return;
+  }
+  sectionEl.hidden = false;
 
   track.innerHTML = reels
-    .map((reel, idx) => {
-      const hasMp4 = Boolean(reel.videoUrl);
-      const embedUrl = !hasMp4 ? extractInstagramEmbedUrl(reel.url) : '';
-
-      let playerMarkup = '';
-      if (hasMp4) {
-        playerMarkup = `
+    .map(
+      (reel, idx) => `
+      <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${escapeHTML(reel.id)}">
+        <div class="reel-frame-box">
           <video
             class="reel-video"
             src="${escapeHTML(reel.videoUrl)}"
@@ -117,45 +119,25 @@ function renderReelsCarousel() {
             playsinline
             controls
           ></video>
-        `;
-      } else if (embedUrl) {
-        playerMarkup = `
-          <iframe
-            class="reel-embed-frame"
-            src="${escapeHTML(embedUrl)}"
-            title="${escapeHTML(reel.title)}"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
-        `;
-      }
-
-      return `
-      <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${escapeHTML(reel.id)}">
-        <div class="reel-frame-box">
-          ${playerMarkup}
         </div>
         <div class="reel-meta-bar">
-          <div class="reel-meta-top">
-            <span class="reel-tag">${escapeHTML(reel.tag)}</span>
-            <a href="${escapeHTML(reel.url)}" target="_blank" rel="noopener noreferrer" class="reel-ext-link">
-              Instagram ↗
-            </a>
-          </div>
+          <span class="reel-tag">${escapeHTML(reel.tag)}</span>
           <h3>${escapeHTML(reel.title)}</h3>
         </div>
       </article>
-    `;
-    })
-    .join('');
-
-  dotsEl.innerHTML = reels
-    .map(
-      (_, idx) =>
-        `<button type="button" class="reel-dot ${idx === 0 ? 'is-active' : ''}" data-slide-dot="${idx}" aria-label="Go to reel ${idx + 1}"></button>`
+    `
     )
     .join('');
+
+  dotsEl.innerHTML =
+    reels.length > 1
+      ? reels
+          .map(
+            (_, idx) =>
+              `<button type="button" class="reel-dot ${idx === 0 ? 'is-active' : ''}" data-slide-dot="${idx}" aria-label="Go to reel ${idx + 1}"></button>`
+          )
+          .join('')
+      : '';
 
   let activeIdx = 0;
 
@@ -168,6 +150,8 @@ function renderReelsCarousel() {
       d.classList.toggle('is-active', i === activeIdx);
     });
   };
+
+  updateIndicator(0);
 
   const scrollToSlide = (idx) => {
     const clamped = Math.max(0, Math.min(reels.length - 1, idx));
@@ -197,7 +181,6 @@ function renderReelsCarousel() {
     if (approx !== activeIdx) updateIndicator(approx);
   });
 
-  // Ensure Cloudinary videos autoplay cleanly when loaded
   track.querySelectorAll('video.reel-video').forEach((vid) => {
     vid.muted = true;
     vid.play().catch(() => {});
