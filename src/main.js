@@ -103,31 +103,47 @@ function renderReelsCarousel() {
   track.innerHTML = reels
     .map((reel, idx) => {
       const hasMp4 = Boolean(reel.videoUrl);
-      const poster = reel.posterUrl || '/media/brocode-logo.jpg';
+      const embedUrl = !hasMp4 ? extractInstagramEmbedUrl(reel.url) : '';
+
+      let playerMarkup = '';
+      if (hasMp4) {
+        playerMarkup = `
+          <video
+            class="reel-video"
+            src="${escapeHTML(reel.videoUrl)}"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+          ></video>
+        `;
+      } else if (embedUrl) {
+        playerMarkup = `
+          <iframe
+            class="reel-embed-frame"
+            src="${escapeHTML(embedUrl)}"
+            title="${escapeHTML(reel.title)}"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        `;
+      }
 
       return `
       <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${escapeHTML(reel.id)}">
-        <img class="reel-poster" src="${escapeHTML(poster)}" alt="${escapeHTML(reel.title)}" loading="lazy" />
-        ${
-          hasMp4
-            ? `<video class="reel-video" src="${escapeHTML(reel.videoUrl)}" poster="${escapeHTML(poster)}" playsinline controls loop hidden></video>`
-            : ''
-        }
-        <div class="reel-scrim">
-          <div class="reel-top">
+        <div class="reel-frame-box">
+          ${playerMarkup}
+        </div>
+        <div class="reel-meta-bar">
+          <div class="reel-meta-top">
             <span class="reel-tag">${escapeHTML(reel.tag)}</span>
-            <span>0${idx + 1}</span>
-          </div>
-          <button class="reel-play-btn" type="button" data-play-reel="${escapeHTML(reel.id)}" aria-label="Play ${escapeHTML(reel.title)}">
-            ▶
-          </button>
-          <div class="reel-bottom">
-            <h3>${escapeHTML(reel.title)}</h3>
-            <p>${escapeHTML(reel.caption)}</p>
             <a href="${escapeHTML(reel.url)}" target="_blank" rel="noopener noreferrer" class="reel-ext-link">
-              Open on Instagram ↗
+              Instagram ↗
             </a>
           </div>
+          <h3>${escapeHTML(reel.title)}</h3>
         </div>
       </article>
     `;
@@ -175,68 +191,16 @@ function renderReelsCarousel() {
   });
 
   carousel.addEventListener('scroll', () => {
-    const slideStep = 310;
-    const approx = Math.round(carousel.scrollLeft / slideStep);
+    const firstSlide = track.children[0];
+    const step = firstSlide ? firstSlide.offsetWidth + 22 : 340;
+    const approx = Math.round(carousel.scrollLeft / step);
     if (approx !== activeIdx) updateIndicator(approx);
   });
 
-  const stopSlidePlayback = (slideEl) => {
-    if (!slideEl) return;
-    slideEl.classList.remove('is-playing');
-    const vid = slideEl.querySelector('.reel-video');
-    if (vid) {
-      vid.pause();
-      vid.hidden = true;
-    }
-    slideEl.querySelector('.reel-embed-frame')?.remove();
-    slideEl.querySelector('.reel-stop-btn')?.remove();
-  };
-
-  // Play Cloudinary MP4 or official Instagram Embed right inside the carousel card
-  track.addEventListener('click', (e) => {
-    const stopBtn = e.target.closest('.reel-stop-btn');
-    if (stopBtn) {
-      stopSlidePlayback(stopBtn.closest('.reel-slide'));
-      return;
-    }
-
-    const playBtn = e.target.closest('[data-play-reel]');
-    if (!playBtn) return;
-
-    const slideEl = playBtn.closest('.reel-slide');
-    const reel = reels.find((r) => r.id === playBtn.dataset.playReel);
-    if (!slideEl || !reel) return;
-
-    // Pause any other playing slide
-    track.querySelectorAll('.reel-slide.is-playing').forEach((other) => {
-      if (other !== slideEl) stopSlidePlayback(other);
-    });
-
-    slideEl.classList.add('is-playing');
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'reel-stop-btn';
-    closeBtn.textContent = 'Close';
-    slideEl.appendChild(closeBtn);
-
-    const videoEl = slideEl.querySelector('.reel-video');
-    if (reel.videoUrl && videoEl) {
-      videoEl.hidden = false;
-      videoEl.play().catch(() => {});
-      return;
-    }
-
-    const embedUrl = extractInstagramEmbedUrl(reel.url);
-    if (embedUrl) {
-      const iframe = document.createElement('iframe');
-      iframe.className = 'reel-embed-frame';
-      iframe.src = embedUrl;
-      iframe.title = reel.title;
-      iframe.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-      iframe.setAttribute('allowfullscreen', 'true');
-      slideEl.appendChild(iframe);
-    }
+  // Ensure Cloudinary videos autoplay cleanly when loaded
+  track.querySelectorAll('video.reel-video').forEach((vid) => {
+    vid.muted = true;
+    vid.play().catch(() => {});
   });
 }
 

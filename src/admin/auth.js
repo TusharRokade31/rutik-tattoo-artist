@@ -26,7 +26,7 @@ export function isAdminAuthenticated() {
 
 export async function authenticateAdmin(username, password) {
   const expectedUser = (import.meta.env.VITE_ADMIN_USER || DEFAULT_USER).trim().toLowerCase();
-  const envPlainPass = import.meta.env.VITE_ADMIN_PASS || '';
+  const envPlainPass = (import.meta.env.VITE_ADMIN_PASS || '').trim();
   const expectedHash = (import.meta.env.VITE_ADMIN_PASS_HASH || DEFAULT_PASS_HASH).trim();
 
   const normalizedUser = username.trim().toLowerCase();
@@ -36,7 +36,7 @@ export async function authenticateAdmin(username, password) {
 
   let valid = false;
   if (envPlainPass) {
-    valid = password === envPlainPass;
+    valid = password.trim() === envPlainPass;
   } else {
     const inputHash = await sha256Hex(password);
     valid = inputHash === expectedHash;

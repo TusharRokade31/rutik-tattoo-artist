@@ -1,0 +1,125 @@
+{
+  "works": [
+    {
+      "id": "work-spine-phoenix",
+      "title": "Celestial Spine Phoenix",
+      "category": "Fine-Line & Dotwork",
+      "placement": "Full Spine",
+      "description": "Delicate fine-line phoenix rising smoothly along the spine with sun, crescent moon, and starburst dotwork.",
+      "imageUrl": "/media/tattoo-spine-phoenix.jpg",
+      "cropPosition": "center 42%"
+    },
+    {
+      "id": "work-spartan-lion",
+      "title": "Warrior & Lion Half-Sleeve",
+      "category": "Black & Grey Realism",
+      "placement": "Outer Upper Arm",
+      "description": "High-contrast black and grey warrior helmet fused with lion anatomy and sweeping feathered wings.",
+      "imageUrl": "/media/tattoo-spartan-lion.jpg",
+      "cropPosition": "center 35%"
+    },
+    {
+      "id": "work-jerry",
+      "title": "Jerry — Pet Portrait & Script",
+      "category": "Fine-Line Portrait",
+      "placement": "Inner Forearm",
+      "description": "Expressive fine-line pet portrait paired with bespoke flowing cursive lettering.",
+      "imageUrl": "/media/tattoo-jerry.jpg",
+      "cropPosition": "center 52%"
+    },
+    {
+      "id": "work-cat-moon",
+      "title": "Crescent Moon & Cat",
+      "category": "Micro-Realism & Stipple",
+      "placement": "Inner Upper Arm",
+      "description": "Fine stipple-shaded crescent moon framed with four-point stars and delicate feline fur detail.",
+      "imageUrl": "/media/tattoo-cat-moon.jpg",
+      "cropPosition": "center 55%"
+    },
+    {
+      "id": "work-floral-band",
+      "title": "Botanical Floral Armband",
+      "category": "Fine-Line Botanical",
+      "placement": "Upper Arm Wrap",
+      "description": "Softly shaded floral vine wrapping seamlessly around the arm with crisp hairline petals.",
+      "imageUrl": "/media/tattoo-floral-band.jpg",
+      "cropPosition": "center 62%"
+    },
+    {
+      "id": "work-mountains",
+      "title": "Alpine Ridge Silhouette",
+      "category": "Minimalist & Whip-Shading",
+      "placement": "Outer Arm",
+      "description": "Clean mountain ridge contour accented with subtle stipple shading for depth.",
+      "imageUrl": "/media/tattoo-mountains.jpg",
+      "cropPosition": "center 55%"
+    },
+    {
+      "id": "work-wrist-star",
+      "title": "North Star & Initial",
+      "category": "Micro Fine-Line",
+      "placement": "Inner Wrist",
+      "description": "Crisp micro-starburst, serif initial, and delicate twin hearts placed cleanly on the wrist.",
+      "imageUrl": "/media/tattoo-wrist-star.jpg",
+      "cropPosition": "center 55%"
+    }
+  ],
+  "reels": [
+    {
+      "id": "ig-1",
+      "title": "Celestial Spine Artistry",
+      "tag": "Fine-Line Reel",
+      "caption": "Precision spine alignment and delicate dotwork session at BroCode Kamothe.",
+      "url": "https://www.instagram.com/p/DQJmwMWEd71/?bqrl=b3QyNzBmc28yZ3R1",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-2",
+      "title": "Warrior Half-Sleeve Process",
+      "tag": "Black & Grey",
+      "caption": "Layering deep black and grey contrast across the upper arm.",
+      "url": "https://www.instagram.com/reel/Df19R44R0i7/?evlk=d2ZzazhhOGF2dHpt",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-3",
+      "title": "Custom Pet Portrait Session",
+      "tag": "Portrait Ink",
+      "caption": "Capturing character and expression in crisp single-needle lines.",
+      "url": "https://www.instagram.com/reel/DfvxR5IIATn/?dmpr=NGRmNW9wdXM0dHJz",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-4",
+      "title": "Crescent Moon Micro-Detail",
+      "tag": "Micro-Realism",
+      "caption": "Soft stippling and starburst accents in one calm studio sitting.",
+      "url": "https://www.instagram.com/reel/DfjIm9TMEL4/?jplx=cmxkZG1wb2dnNGdl",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-5",
+      "title": "Botanical Armband Wrap",
+      "tag": "Floral Linework",
+      "caption": "Seamless anatomical wrap around the arm with delicate leaf shading.",
+      "url": "https://www.instagram.com/reel/De4I_KAMj-_/?gwpx=MTdjY2xzZDQ5NGFh",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-6",
+      "title": "Minimal Mountain Peak",
+      "tag": "Minimalist",
+      "caption": "Clean ridgeline silhouette etched with light whip-shading.",
+      "url": "https://www.instagram.com/reel/Ddrb6qCRSF5/?gwpx=eTM0NW5ydHlmbDJh",
+      "videoUrl": ""
+    },
+    {
+      "id": "ig-7",
+      "title": "Wrist Star & Script",
+      "tag": "Fine-Line",
+      "caption": "Precision micro work designed for crisp healed clarity.",
+      "url": "https://www.instagram.com/reel/DX6--VZs2tE/?bqrl=MWo2cDBlb2xmY2J1aw==",
+      "videoUrl": ""
+    }
+  ]
+}
