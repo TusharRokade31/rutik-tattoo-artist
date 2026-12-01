@@ -360,8 +360,9 @@ function bindBookingForm() {
     const data = new FormData(form);
     const name = String(data.get('name') || 'Friend').trim();
     const service = String(data.get('service') || 'Custom Tattoo').trim();
-    const accessKey =
-      import.meta.env.VITE_WEB3FORMS_KEY || '8a7dbaa8-d65e-48c3-b707-f29d4e8cb46a';
+    const accessKey = (
+      import.meta.env.VITE_WEB3FORMS_KEY || '8a7dbaa0-d65e-40c3-b707-f29d4e8cb46a'
+    ).trim();
 
     data.append('access_key', accessKey);
     data.append('subject', `New Consultation Request — ${name} (${service})`);
