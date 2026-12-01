@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BroCode Tattoos — Rutik | Kamothe, Panvel</title>
+    <meta
+      name="description"
+      content="BroCode Tattoo Studio & Academy by Rutik in Sector 21, Kamothe, Panvel. Custom black & grey realism, fine-line ink, pet portraits, and tattoo mentorship."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="webgl-stage" aria-hidden="true"></canvas>
+
+    <!-- PUBLIC WEBSITE -->
+    <div id="public-site">
+      <header class="site-header">
+        <a href="#hero" class="brand-lockup">
+          <span class="brand-crest">
+            <img src="/media/brocode-logo.jpg" alt="BroCode Tattoos Logo" />
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">BroCode Tattoos</span>
+            <span class="brand-sub">Since 2020 · Kamothe, Panvel</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#artistry">Artistry</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#reels">Reels</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#booking">Visit</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#booking" class="btn-primary btn-sm">Book Session</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section id="hero" class="section hero-section">
+          <div class="hero-drag-zone" id="hero-drag-zone" title="Drag gently to rotate"></div>
+          <div class="container hero-container">
+            <div class="hero-copy">
+              <p class="eyebrow reveal-up">Rutik · Kamothe, Panvel</p>
+              <h1 class="hero-title">
+                <span class="line-wrap"><span class="line-inner">Art worn</span></span>
+                <span class="line-wrap"><span class="line-inner"><em>for life.</em></span></span>
+              </h1>
+              <p class="hero-lead reveal-up">
+                Custom black &amp; grey realism, fine-line ink, and meaningful portraits crafted
+                one session at a time at BroCode Tattoo Studio &amp; Academy.
+              </p>
+              <div class="hero-actions reveal-up">
+                <a href="#portfolio" class="btn-primary">View Tattoo Work</a>
+                <a href="tel:+917208339425" class="btn-secondary">Call 072083 39425</a>
+              </div>
+              <div class="hero-trust reveal-up">
+                <span>5.0 ★ across 240+ Google reviews</span>
+                <span aria-hidden="true">·</span>
+                <span>Sector 21, Kamothe</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARTISTRY & CLIENT APPROACH -->
+        <section id="artistry" class="section artistry-section">
+          <div class="container artistry-layout">
+            <div class="artistry-stage-spacer" aria-hidden="true"></div>
+            <div class="artistry-content">
+              <div class="section-heading">
+                <p class="eyebrow">The Craft</p>
+                <h2 class="section-title">Custom ink, drawn for <em>your skin</em></h2>
+                <p class="section-lead">
+                  Every tattoo is composed around your anatomy, healed clarity, and comfort—whether
+                  it is a minimalist wrist piece or a full upper-arm sleeve.
+                </p>
+              </div>
+              <div id="artistry-list" class="artistry-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PORTFOLIO GALLERY -->
+        <section id="portfolio" class="section portfolio-section">
+          <div class="container">
+            <div class="section-heading-row">
+              <div class="section-heading">
+                <p class="eyebrow">Selected Work</p>
+                <h2 class="section-title">Tattoo <em>Portfolio</em></h2>
+                <p class="section-lead">
+                  Real pieces inked by Rutik—spine fine-line, monochrome half-sleeves, pet
+                  portraits, botanical armbands, and micro-realism.
+                </p>
+              </div>
+            </div>
+
+            <div id="portfolio-grid" class="portfolio-grid"></div>
+          </div>
+        </section>
+
+        <!-- INSTAGRAM REELS CAROUSEL (@brocode.tattoos) -->
+        <section id="reels" class="section reels-section">
+          <div class="container">
+            <div class="section-heading-row">
+              <div class="section-heading">
+                <p class="eyebrow">@brocode.tattoos</p>
+                <h2 class="section-title">Studio <em>Reels</em></h2>
+                <p class="section-lead">
+                  Tap play on any reel in the carousel to watch the live session or view on
+                  Instagram.
+                </p>
+              </div>
+
+              <div class="carousel-controls">
+                <span id="carousel-counter" class="carousel-counter">01 / 07</span>
+                <button id="reel-prev-btn" class="carousel-btn" type="button" aria-label="Previous reel">
+                  ←
+                </button>
+                <button id="reel-next-btn" class="carousel-btn" type="button" aria-label="Next reel">
+                  →
+                </button>
+                <a
+                  href="https://www.instagram.com/brocode.tattoos/reels/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary btn-sm"
+                >
+                  Instagram ↗
+                </a>
+              </div>
+            </div>
+
+            <div id="reels-carousel" class="reels-carousel">
+              <div id="reels-track" class="reels-carousel-track"></div>
+            </div>
+            <div id="reels-dots" class="reels-dots" aria-label="Reel slides"></div>
+          </div>
+        </section>
+
+        <!-- GOOGLE REVIEWS -->
+        <section id="reviews" class="section reviews-section">
+          <div class="container">
+            <div class="reviews-header">
+              <div class="section-heading">
+                <p class="eyebrow">Google Profile</p>
+                <h2 class="section-title">Trusted by <em>240+</em> clients</h2>
+                <p class="section-lead">
+                  Consistently rated 5.0 stars in Kamothe, Panvel for clean custom execution, calm
+                  studio atmosphere, and strict hygiene.
+                </p>
+              </div>
+
+              <div class="google-summary">
+                <div class="google-score">5.0</div>
+                <div>
+                  <div class="google-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p class="google-count">240+ Google Reviews</p>
+                </div>
+                <a
+                  href="https://share.google/dkBCG7Cq4tv5EYWI6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary btn-sm"
+                >
+                  View on Google ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-marquee-wrap">
+            <div id="reviews-track" class="reviews-track"></div>
+          </div>
+        </section>
+
+        <!-- BOOKING & KAMOTHE STUDIO -->
+        <section id="booking" class="section booking-section">
+          <div class="container booking-layout">
+            <div class="booking-spacer" aria-hidden="true"></div>
+            <div class="booking-card">
+              <div class="booking-crest-row">
+                <span class="brand-crest brand-crest-lg">
+                  <img src="/media/brocode-logo.jpg" alt="BroCode Tattoos" />
+                </span>
+                <div>
+                  <p class="eyebrow">Visit &amp; Consult</p>
+                  <h2 class="section-title">Book your <em>session</em></h2>
+                </div>
+              </div>
+              <p class="section-lead">
+                Walk in for a concept discussion or reserve a custom slot directly with Rutik.
+              </p>
+
+              <div class="studio-details">
+                <div class="detail-row">
+                  <span class="detail-label">Address</span>
+                  <p>
+                    Shop No 05, Jeevan Jyot Hospital, Ashthavinayak Tower, Sector 21, Kamothe,
+                    Panvel, Maharashtra 410209
+                  </p>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Contact</span>
+                  <p>
+                    <a href="tel:+917208339425" class="inline-link">072083 39425</a>
+                    <span aria-hidden="true"> · </span>
+                    <a
+                      href="https://wa.me/917208339425"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      WhatsApp
+                    </a>
+                  </p>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Hours</span>
+                  <p>Tuesday – Sunday · 11:00 AM – 9:30 PM</p>
+                </div>
+              </div>
+
+              <form id="booking-form" class="booking-form">
+                <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off" />
+                <div class="form-grid">
+                  <label>
+                    <span>Your Name</span>
+                    <input type="text" name="name" placeholder="Aarav" required />
+                  </label>
+                  <label>
+                    <span>Phone / WhatsApp</span>
+                    <input type="tel" name="phone" placeholder="072083 39425" required />
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <label>
+                    <span>Service</span>
+                    <select name="service">
+                      <option value="Custom Tattoo">Custom Tattoo Session</option>
+                      <option value="Portrait Realism">Black &amp; Grey Realism</option>
+                      <option value="Fine-Line / Minimal">Fine-Line &amp; Script</option>
+                      <option value="Cover-Up">Cover-Up Restoration</option>
+                      <option value="Tattoo Academy">BroCode Tattoo Academy</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Placement &amp; Approx. Size</span>
+                    <input type="text" name="placement" placeholder="Forearm · 6 inches" />
+                  </label>
+                </div>
+
+                <label>
+                  <span>Idea / Notes</span>
+                  <textarea
+                    name="concept"
+                    rows="3"
+                    placeholder="Share your tattoo idea, preferred date, or academy inquiry..."
+                  ></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button id="booking-submit-btn" type="submit" class="btn-primary">Send Request</button>
+                  <a
+                    href="https://www.instagram.com/brocode.tattoos/?hl=en"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-secondary"
+                  >
+                    DM @brocode.tattoos ↗
+                  </a>
+                </div>
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="brand-crest">
+              <img src="/media/brocode-logo.jpg" alt="BroCode Tattoos" />
+            </span>
+            <div>
+              <strong>BroCode Tattoo Studio &amp; Academy</strong>
+              <p>
+                Shop No 05, Jeevan Jyot Hospital, Ashthavinayak Tower, Sector 21, Kamothe, Panvel,
+                Maharashtra 410209 · <a href="tel:+917208339425">072083 39425</a>
+              </p>
+            </div>
+          </div>
+          <div class="footer-links">
+            <a
+              href="https://www.instagram.com/brocode.tattoos/?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+            <a href="https://share.google/dkBCG7Cq4tv5EYWI6" target="_blank" rel="noopener noreferrer"
+              >Google Profile</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- HIDDEN ADMIN PORTAL (Mounted strictly when navigating directly to /admin) -->
+    <section id="admin-portal" hidden></section>
+
+    <!-- ARTWORK LIGHTBOX -->
+    <div id="artwork-modal" class="modal-backdrop" hidden>
+      <div class="modal-card artwork-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-art-title">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+        <div class="modal-art-grid">
+          <div class="modal-art-media">
+            <img id="modal-art-img" alt="" />
+          </div>
+          <div class="modal-art-info">
+            <p id="modal-art-cat" class="eyebrow"></p>
+            <h3 id="modal-art-title"></h3>
+            <p id="modal-art-desc" class="modal-desc"></p>
+            <p class="modal-placement" id="modal-art-place"></p>
+            <a href="#booking" class="btn-primary" data-close-modal>Book Similar Style</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
