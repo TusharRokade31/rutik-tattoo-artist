@@ -302,8 +302,8 @@ function renderDashboard(rootEl, mediaStore) {
             <input type="text" data-rfield="tag" value="${escapeHTML(r.tag)}" placeholder="Tag" />
           </div>
           <div class="cms-two-col">
-            <input type="url" data-rfield="url" value="${escapeHTML(r.url)}" placeholder="Instagram Reel URL" />
-            <input type="url" data-rfield="videoUrl" value="${escapeHTML(r.videoUrl || '')}" placeholder="Caught Cloudinary MP4 Video URL" />
+            <input type="url" data-rfield="url" value="${escapeHTML(r.url)}" placeholder="https://www.instagram.com/reel/..." />
+            <input type="url" data-rfield="videoUrl" value="${escapeHTML(r.videoUrl || '')}" placeholder="Or Cloudinary MP4 Video URL" />
           </div>
           <input type="text" data-rfield="caption" value="${escapeHTML(r.caption)}" placeholder="Caption" />
           <div class="cms-upload-bar">

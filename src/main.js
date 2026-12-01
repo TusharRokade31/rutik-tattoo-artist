@@ -1,6 +1,10 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ARTISTRY_PILLARS, GOOGLE_REVIEWS } from './data/studioData.js';
+import {
+  ARTISTRY_PILLARS,
+  extractInstagramEmbedUrl,
+  GOOGLE_REVIEWS,
+} from './data/studioData.js';
 import { StudioMediaStore } from './storage/mediaStore.js';
 import { SceneManager } from './three/SceneManager.js';
 import { mountAdminPortal } from './admin/adminView.js';
@@ -96,8 +100,10 @@ function renderReelsCarousel() {
   const carousel = document.getElementById('reels-carousel');
   const counterEl = document.getElementById('carousel-counter');
 
-  // Render strictly pure uploaded video reels (no Instagram embed chrome or profile buttons)
-  const reels = mediaStore.reels.filter((r) => Boolean(r.videoUrl && r.videoUrl.trim()));
+  // Render any reel that has either a Cloudinary videoUrl or a valid Instagram Reel/Post URL
+  const reels = mediaStore.reels.filter(
+    (r) => Boolean((r.videoUrl && r.videoUrl.trim()) || extractInstagramEmbedUrl(r.url))
+  );
 
   if (!reels.length) {
     sectionEl.hidden = true;
@@ -106,11 +112,12 @@ function renderReelsCarousel() {
   sectionEl.hidden = false;
 
   track.innerHTML = reels
-    .map(
-      (reel, idx) => `
-      <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${escapeHTML(reel.id)}">
-        <div class="reel-frame-box">
-          <video
+    .map((reel, idx) => {
+      const hasMp4 = Boolean(reel.videoUrl && reel.videoUrl.trim());
+      const embedUrl = !hasMp4 ? extractInstagramEmbedUrl(reel.url) : '';
+
+      const mediaMarkup = hasMp4
+        ? `<video
             class="reel-video"
             src="${escapeHTML(reel.videoUrl)}"
             autoplay
@@ -118,15 +125,28 @@ function renderReelsCarousel() {
             loop
             playsinline
             controls
-          ></video>
+          ></video>`
+        : `<iframe
+            class="reel-embed-frame"
+            src="${escapeHTML(embedUrl)}"
+            title="${escapeHTML(reel.title)}"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>`;
+
+      return `
+      <article class="reel-slide" data-reel-idx="${idx}" data-reel-id="${escapeHTML(reel.id)}">
+        <div class="reel-frame-box">
+          ${mediaMarkup}
         </div>
         <div class="reel-meta-bar">
           <span class="reel-tag">${escapeHTML(reel.tag)}</span>
           <h3>${escapeHTML(reel.title)}</h3>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   dotsEl.innerHTML =

@@ -441,6 +441,12 @@ main {
 }
 
 /* REELS CAROUSEL */
+.reels-section {
+  position: relative;
+  z-index: 12;
+  background: var(--bg-ground);
+}
+
 .carousel-controls {
   display: flex;
   align-items: center;
@@ -502,19 +508,28 @@ main {
 .reel-frame-box {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 15.5;
+  height: 430px;
   background: oklch(0.1 0.008 45);
   overflow: hidden;
 }
 
-.reel-video,
-.reel-embed-frame {
+.reel-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border: 0;
+}
+
+.reel-embed-frame {
+  position: absolute;
+  top: -56px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 190px);
+  border: 0;
+  background: oklch(0.1 0.008 45);
 }
 
 .reel-meta-bar {

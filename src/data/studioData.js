@@ -121,9 +121,12 @@ export const DEFAULT_PORTFOLIO_WORKS = [
 ];
 
 export function extractInstagramEmbedUrl(rawUrl = '') {
-  const match = rawUrl.match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+  const match = rawUrl.match(
+    /instagram\.com\/(?:[^/]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i
+  );
   if (!match) return '';
-  return `https://www.instagram.com/${match[1].toLowerCase()}/${match[2]}/embed/`;
+  const type = match[1].toLowerCase() === 'reels' ? 'reel' : match[1].toLowerCase();
+  return `https://www.instagram.com/${type}/${match[2]}/embed/`;
 }
 
 export const DEFAULT_INSTAGRAM_REELS = [
